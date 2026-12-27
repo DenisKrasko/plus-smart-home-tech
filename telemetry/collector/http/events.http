@@ -1,0 +1,73 @@
+### Свет
+POST http://localhost:8080/events/sensors
+Content-Type: application/json
+
+{
+  "id": "sensor.light.3",
+  "hubId": "hub-2",
+  "timestamp": "2024-08-06T15:11:24.157Z",
+  "type": "LIGHT_SENSOR_EVENT",
+  "linkQuality": 75,
+  "luminosity": 59
+}
+
+### Климат
+POST http://localhost:8080/events/sensors
+Content-Type: application/json
+
+{
+  "id": "sensor.climate.1",
+  "hubId": "hub-2",
+  "type": "CLIMATE_SENSOR_EVENT",
+  "temperatureC": 22,
+  "humidity": 45,
+  "co2Level": 600
+}
+
+### Новый датчик
+POST http://localhost:8080/events/hubs
+Content-Type: application/json
+
+{
+  "hubId": "hub.12345",
+  "timestamp": "2024-08-06T15:11:24.157Z",
+  "type": "DEVICE_ADDED",
+  "id": "sensor.light.3",
+  "deviceType": "LIGHT_SENSOR"
+}
+
+### Новый сценарий
+POST http://localhost:8080/events/hubs
+Content-Type: application/json
+
+{
+  "hubId": "hub.12345",
+  "type": "SCENARIO_ADDED",
+  "name": "Ночник",
+  "conditions": [
+    {
+      "sensorId": "sensor.light.3",
+      "type": "LUMINOSITY",
+      "operation": "LOWER_THAN",
+      "value": 20
+    }
+  ],
+  "actions": [
+    {
+      "sensorId": "sensor.light.3",
+      "type": "ACTIVATE",
+      "value": 1
+    }
+  ]
+}
+
+### Ошибка: нет id
+POST http://localhost:8080/events/sensors
+Content-Type: application/json
+
+{
+  "hubId": "hub-2",
+  "type": "LIGHT_SENSOR_EVENT",
+  "linkQuality": 75,
+  "luminosity": 59
+}
